@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Chá de Casa Nova - Nicolas & Taynara</title>
+
+        <!-- Tailwind CSS -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- QRCode.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+        <!-- EmailJS SDK -->
+        <script
+            type="text/javascript"
+            src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"
+        ></script>
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Inter:wght@300;400;600&display=swap"
+            rel="stylesheet"
+        />
+
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            "autumn-orange": "#C0581B",
+                            "autumn-gold": "#D4AF37",
+                            "autumn-green": "#4A5D23",
+                            "autumn-cream": "#FAFAF5",
+                            "autumn-text": "#5D4037",
+                        },
+                        fontFamily: {
+                            script: ['"Great Vibes"', "cursive"],
+                            serif: ['"Cinzel"', "serif"],
+                            sans: ['"Inter"', "sans-serif"],
+                        },
+                        animation: {
+                            float: "float 6s ease-in-out infinite",
+                        },
+                        keyframes: {
+                            float: {
+                                "0%, 100%": { transform: "translateY(0)" },
+                                "50%": { transform: "translateY(-10px)" },
+                            },
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style>
+            .hearts-container {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 0;
+                overflow: hidden;
+            }
+            .heart {
+                position: absolute;
+                bottom: -20px;
+                color: rgba(192, 88, 27, 0.2);
+                font-size: 20px;
+                animation: rise 10s infinite ease-in;
+            }
+            @keyframes rise {
+                0% {
+                    transform: translateY(0) scale(1);
+                    opacity: 0;
+                }
+                20% {
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) scale(1.5);
+                    opacity: 0;
+                }
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(212, 175, 55, 0.3);
+            }
+            .decorative-border {
+                border-bottom: 2px solid #d4af37;
+                width: 50%;
+                margin: 1rem auto;
+                position: relative;
+            }
+            .decorative-border::after {
+                content: "♥";
+                position: absolute;
+                top: -12px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #fafaf5;
+                padding: 0 10px;
+                color: #d4af37;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        </style>
+    </head>
+    <body
+        class="bg-autumn-cream text-autumn-text font-sans selection:bg-autumn-gold selection:text-white relative flex flex-col min-h-screen"
+    >
+        <div class="hearts-container" id="hearts-bg"></div>
+
+        <!-- Cabeçalho -->
+        <header class="relative z-10 pt-12 pb-6 px-4 text-center">
+            <div class="mb-4 animate-float">
+                <span class="text-4xl text-autumn-orange">🍂 🌹 🍂</span>
+            </div>
+            <h1
+                class="text-6xl md:text-7xl font-script text-autumn-orange mb-2 drop-shadow-sm"
+            >
+                Nicolas & Taynara
+            </h1>
+            <p
+                class="text-autumn-gold font-serif tracking-widest text-sm md:text-base mb-6 uppercase"
+            >
+                Convidam para o seu
+            </p>
+            <h2 class="text-4xl md:text-5xl font-script text-autumn-gold mb-8">
+                Chá de Casa Nova
+            </h2>
+
+            <div
+                class="glass-card max-w-2xl mx-auto p-6 rounded-xl shadow-lg border-t-4 border-autumn-orange"
+            >
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center justify-center font-serif text-autumn-text"
+                >
+                    <div
+                        class="text-center border-b md:border-b-0 md:border-r border-autumn-gold pb-4 md:pb-0 md:pr-4"
+                    >
+                        <span class="text-5xl block text-autumn-orange"
+                            >16</span
+                        >
+                        <span
+                            class="uppercase tracking-widest text-sm block mt-1"
+                            >Dezembro 2025</span
+                        >
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xl">Terça-feira</p>
+                        <p class="text-lg">às 19 Horas</p>
+                    </div>
+                </div>
+                <div class="mt-6 text-sm font-sans text-gray-600">
+                    <p>Salão de Festa do Condomínio Estilo Ponta Negra</p>
+                    <p>Av. Coronel Teixeira, 5131, Ponta Negra</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="decorative-border z-10 relative"></div>
+
+        <!-- Lista -->
+        <main class="relative z-10 max-w-5xl mx-auto p-4 mb-12 flex-grow">
+            <div
+                class="flex flex-col md:flex-row items-center justify-between mb-8 gap-4"
+            >
+                <h3 class="text-3xl font-script text-autumn-orange">
+                    Escolha um presente
+                </h3>
+                <div
+                    id="user-info"
+                    class="text-xs text-gray-400 bg-white px-3 py-1 rounded-full shadow-sm border border-gray-100"
+                >
+                    ...
+                </div>
+            </div>
+
+            <p
+                id="loading-message"
+                class="text-center text-xl font-semibold text-autumn-orange mb-6 animate-pulse"
+            >
+                Carregando lista...
+            </p>
+            <div
+                id="gift-list"
+                class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+            ></div>
+            <p
+                id="empty-message"
+                class="hidden text-center text-gray-500 mt-10"
+            >
+                Lista vazia.
+            </p>
+        </main>
+
+        <!-- Rodapé -->
+        <footer
+            class="relative z-10 bg-white/50 border-t border-autumn-gold/20 py-8 text-center mt-auto"
+        >
+            <p class="text-autumn-text font-serif text-sm mb-4">
+                Com carinho, Nicolas & Taynara ❤️
+            </p>
+            <button
+                id="btn-open-admin-login"
+                class="text-xs text-gray-400 hover:text-autumn-orange transition underline"
+            >
+                Acesso Admin
+            </button>
+        </footer>
+
+        <!-- MODAL ADMIN LOGIN -->
+        <div
+            id="admin-login-modal"
+            class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-[60] hidden"
+        >
+            <div class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-sm">
+                <h3
+                    class="text-xl font-serif text-autumn-orange mb-4 text-center"
+                >
+                    Área Restrita
+                </h3>
+                <form id="admin-login-form" class="space-y-4">
+                    <input
+                        type="text"
+                        id="admin-user"
+                        placeholder="Usuário"
+                        class="w-full p-2 border rounded focus:ring-autumn-orange"
+                    />
+                    <input
+                        type="password"
+                        id="admin-pass"
+                        placeholder="Senha"
+                        class="w-full p-2 border rounded focus:ring-autumn-orange"
+                    />
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button
+                            type="button"
+                            id="admin-login-cancel"
+                            class="px-3 py-1 text-sm text-gray-500 hover:bg-gray-100 rounded"
+                        >
+                            Cancelar
+                        </button>
+                        <button
+                            type="submit"
+                            class="px-4 py-1 text-sm bg-autumn-orange text-white rounded hover:bg-orange-700"
+                        >
+                            Entrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- DASHBOARD ADMIN -->
+        <div
+            id="admin-dashboard"
+            class="fixed inset-0 bg-gray-50 z-[55] overflow-auto hidden"
+        >
+            <div class="max-w-6xl mx-auto p-4 md:p-8">
+                <div
+                    class="flex flex-col md:flex-row justify-between items-center mb-8 border-b pb-4 gap-4"
+                >
+                    <h2 class="text-3xl font-serif text-autumn-orange">
+                        Painel Administrativo
+                    </h2>
+                    <button
+                        id="admin-close-dashboard"
+                        class="text-red-500 hover:text-red-700 font-bold text-sm uppercase tracking-wide"
+                    >
+                        Sair / Fechar
+                    </button>
+                </div>
+
+                <!-- Seção de Configuração EmailJS -->
+                <div
+                    class="bg-white p-6 rounded-xl shadow-md mb-8 border-l-4 border-indigo-500"
+                >
+                    <h3 class="font-bold text-gray-800 mb-2 text-lg">
+                        📧 Automação de E-mail (EmailJS)
+                    </h3>
+                    <p class="text-sm text-gray-600 mb-4">
+                        Insira as chaves do EmailJS para ativar o envio
+                        automático.
+                    </p>
+
+                    <form
+                        id="admin-emailjs-form"
+                        class="grid grid-cols-1 md:grid-cols-3 gap-4"
+                    >
+                        <div>
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Service ID</label
+                            >
+                            <input
+                                id="ejs-service"
+                                type="text"
+                                class="w-full border p-2 rounded font-mono text-xs focus:ring-2 focus:ring-indigo-400"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Template ID</label
+                            >
+                            <input
+                                id="ejs-template"
+                                type="text"
+                                class="w-full border p-2 rounded font-mono text-xs focus:ring-2 focus:ring-indigo-400"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Public Key</label
+                            >
+                            <input
+                                id="ejs-key"
+                                type="text"
+                                class="w-full border p-2 rounded font-mono text-xs focus:ring-2 focus:ring-indigo-400"
+                            />
+                        </div>
+
+                        <div class="md:col-span-3 text-right">
+                            <button
+                                type="submit"
+                                class="px-6 py-2 bg-indigo-600 text-white rounded font-bold hover:bg-indigo-700 shadow-md"
+                            >
+                                Salvar Chaves
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Gestão de Presentes -->
+                <div
+                    class="bg-white p-6 rounded-xl shadow-md mb-8 border-l-4 border-autumn-gold"
+                >
+                    <h3
+                        class="font-bold text-gray-700 mb-4 text-lg"
+                        id="form-title"
+                    >
+                        🎁 Adicionar Novo Presente
+                    </h3>
+                    <form
+                        id="admin-gift-form"
+                        class="grid grid-cols-1 md:grid-cols-12 gap-4"
+                    >
+                        <input type="hidden" id="admin-edit-id" />
+                        <div class="md:col-span-4">
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Nome</label
+                            >
+                            <input
+                                id="admin-gift-name"
+                                required
+                                class="w-full border p-2 rounded focus:ring-2 focus:ring-autumn-gold outline-none"
+                            />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Preço</label
+                            >
+                            <input
+                                id="admin-gift-price"
+                                required
+                                placeholder="R$ 0,00"
+                                class="w-full border p-2 rounded focus:ring-2 focus:ring-autumn-gold outline-none"
+                            />
+                        </div>
+                        <div class="md:col-span-6">
+                            <label
+                                class="block text-xs text-gray-500 uppercase mb-1"
+                                >Frase</label
+                            >
+                            <div class="flex gap-2">
+                                <input
+                                    id="admin-gift-desc"
+                                    required
+                                    class="w-full border p-2 rounded focus:ring-2 focus:ring-autumn-gold outline-none"
+                                />
+                                <button
+                                    type="button"
+                                    id="admin-cancel-edit"
+                                    class="hidden px-3 py-2 bg-gray-200 rounded text-gray-600"
+                                >
+                                    Cancelar
+                                </button>
+                                <button
+                                    type="submit"
+                                    class="px-6 py-2 bg-green-600 text-white rounded font-bold hover:bg-green-700 shadow-md whitespace-nowrap"
+                                >
+                                    Salvar
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr
+                                    class="bg-gray-100 text-gray-600 text-xs uppercase font-bold tracking-wider border-b"
+                                >
+                                    <th class="p-4">Presente</th>
+                                    <th class="p-4">Valor</th>
+                                    <th class="p-4">Status</th>
+                                    <th class="p-4 text-right">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                id="admin-gift-table-body"
+                                class="text-sm divide-y divide-gray-100"
+                            ></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL RESERVA PÚBLICO -->
+        <div
+            id="reservation-modal"
+            class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-opacity opacity-0 overflow-y-auto"
+        >
+            <div
+                class="bg-white rounded-2xl shadow-2xl w-full max-w-lg border-2 border-autumn-orange/20 transform scale-95 transition-transform my-8 relative"
+            >
+                <button
+                    id="close-modal-btn"
+                    class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12"
+                        />
+                    </svg>
+                </button>
+
+                <!-- Passo 1: Form -->
+                <div id="step-reservation" class="p-6 md:p-8">
+                    <h2
+                        class="text-3xl font-script text-autumn-orange mb-2 text-center"
+                    >
+                        Reservar Presente
+                    </h2>
+                    <div class="w-full h-px bg-gray-200 mb-6"></div>
+                    <p
+                        class="text-gray-600 mb-6 text-center text-sm md:text-base"
+                    >
+                        Você escolheu presentear com:<br />
+                        <strong
+                            id="gift-name-modal"
+                            class="text-xl text-autumn-text block mt-2 font-serif"
+                        ></strong>
+                        <span
+                            id="gift-price-modal"
+                            class="text-autumn-orange font-bold block"
+                        ></span>
+                    </p>
+
+                    <div
+                        class="bg-orange-50 p-4 rounded-lg mb-4 text-xs text-gray-600 border border-orange-100"
+                    >
+                        <p class="font-bold mb-1">ℹ️ Detalhes do Evento:</p>
+                        <p>📅 16 de Dezembro de 2025 às 19:00</p>
+                        <p>
+                            📍 Salão de Festa do Condomínio Estilo Ponta Negra
+                        </p>
+                        <p>Av. Coronel Teixeira, 5131, Ponta Negra</p>
+                    </div>
+
+                    <form id="reservation-form">
+                        <div class="mb-6">
+                            <label
+                                for="guest-name"
+                                class="block text-xs font-bold text-gray-500 uppercase mb-2"
+                                >Seu Nome Completo</label
+                            >
+                            <input
+                                type="text"
+                                id="guest-name"
+                                placeholder="Digite seu nome aqui..."
+                                required
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-autumn-gold focus:border-autumn-gold outline-none bg-gray-50"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            id="confirm-reservation"
+                            class="w-full py-3 text-base font-bold text-white bg-autumn-orange rounded-lg hover:bg-orange-700 transition-colors shadow-lg shadow-orange-500/30 flex items-center justify-center gap-2"
+                        >
+                            Confirmar Reserva
+                        </button>
+                    </form>
+                    <p
+                        id="modal-status"
+                        class="text-gray-500 text-xs mt-3 text-center italic hidden"
+                    >
+                        Iniciando envio...
+                    </p>
+                    <p
+                        id="modal-error"
+                        class="text-red-500 text-xs mt-3 text-center hidden"
+                    ></p>
+                </div>
+
+                <!-- Passo 2: Sucesso -->
+                <div id="step-payment" class="hidden bg-gray-50 rounded-b-2xl">
+                    <div class="bg-green-500 p-4 text-center">
+                        <div
+                            class="mx-auto bg-white rounded-full p-2 w-12 h-12 flex items-center justify-center mb-2 shadow-sm"
+                        >
+                            <span class="text-2xl">🎉</span>
+                        </div>
+                        <h3 class="text-white font-bold text-xl">
+                            Obrigado, <span id="success-guest-name"></span>!
+                        </h3>
+                        <p class="text-green-100 text-sm">
+                            Reserva confirmada e noivos notificados!
+                        </p>
+                    </div>
+
+                    <div
+                        class="p-6 space-y-6 max-h-[70vh] overflow-y-auto scrollbar-hide"
+                    >
+                        <p class="text-center text-gray-600 text-sm">
+                            Para finalizar seu presente de
+                            <strong
+                                id="success-gift-name"
+                                class="text-autumn-text"
+                            ></strong
+                            >, utilize o QR Code Pix ou os dados bancários
+                            abaixo:
+                        </p>
+
+                        <!-- Dados Pix e Banco -->
+                        <div
+                            class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm flex flex-col items-center"
+                        >
+                            <div
+                                id="qrcode"
+                                class="mb-3 opacity-90 border-4 border-white shadow-md"
+                            ></div>
+                            <p
+                                class="text-[10px] text-gray-400 mb-2 text-center uppercase tracking-wider"
+                            >
+                                Pix Bradesco
+                            </p>
+                            <div
+                                class="w-full bg-gray-100 rounded-md flex p-1 border border-gray-200"
+                            >
+                                <input
+                                    type="text"
+                                    value="nicolasduarte.s@gmail.com"
+                                    readonly
+                                    class="bg-transparent text-gray-600 text-xs p-2 flex-grow outline-none truncate font-mono"
+                                />
+                                <button
+                                    onclick="copyToClipboard('pix-key-hidden')"
+                                    id="copy-btn"
+                                    class="bg-autumn-text text-white px-3 py-1 rounded text-xs font-bold hover:bg-gray-800 transition"
+                                >
+                                    Copiar
+                                </button>
+                                <input
+                                    type="text"
+                                    id="pix-key-hidden"
+                                    value="nicolasduarte.s@gmail.com"
+                                    class="hidden"
+                                />
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm text-sm text-gray-700 space-y-2"
+                        >
+                            <h4
+                                class="font-bold text-autumn-orange text-center border-b border-gray-100 pb-2 mb-2"
+                            >
+                                Dados Bancários
+                            </h4>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <span class="text-gray-500 text-right"
+                                    >Banco:</span
+                                ><span class="col-span-2 font-semibold"
+                                    >237 - Bradesco</span
+                                >
+                                <span class="text-gray-500 text-right"
+                                    >Ag/Conta:</span
+                                ><span
+                                    class="col-span-2 font-semibold font-mono"
+                                    >320 / 108390-2</span
+                                >
+                                <span class="text-gray-500 text-right"
+                                    >CPF:</span
+                                ><span
+                                    class="col-span-2 font-semibold font-mono"
+                                    >857.805.532-20</span
+                                >
+                                <span class="text-gray-500 text-right"
+                                    >Nome:</span
+                                ><span
+                                    class="col-span-2 font-semibold uppercase"
+                                    >Nicolas Silva Duarte</span
+                                >
+                            </div>
+                            <button
+                                onclick="copyBankData()"
+                                class="w-full mt-2 text-center text-xs text-autumn-gold hover:underline py-1"
+                            >
+                                Copiar dados
+                            </button>
+                        </div>
+
+                        <button
+                            id="finish-btn"
+                            class="block w-full text-center py-3 rounded-lg bg-gray-200 text-gray-700 font-bold hover:bg-gray-300 transition"
+                        >
+                            Fechar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+            import {
+                getAuth,
+                signInAnonymously,
+                signInWithCustomToken,
+                onAuthStateChanged,
+            } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+            import {
+                getFirestore,
+                doc,
+                setDoc,
+                deleteDoc,
+                collection,
+                query,
+                onSnapshot,
+                getDocs,
+                runTransaction,
+                updateDoc,
+                getDoc,
+            } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+            const pixPayload =
+                "00020126470014BR.GOV.BCB.PIX0125nicolasduarte.s@gmail.com5204000053039865802BR5920NICOLAS SILVA DUARTE6006MANAUS62070503***63045197";
+            const ADMIN_CREDENTIALS = {
+                user: "nicolastay",
+                pass: "nicolastay",
+            };
+            const COLLECTION_NAME = "gift_list_nicolas_taynara";
+            const SETTINGS_DOC_ID = "app_settings";
+
+            // Globais
+            const appId =
+                typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+            const firebaseConfig = JSON.parse(
+                typeof __firebase_config !== "undefined"
+                    ? __firebase_config
+                    : "{}",
+            );
+            const initialAuthToken =
+                typeof __initial_auth_token !== "undefined"
+                    ? __initial_auth_token
+                    : null;
+            let db,
+                auth,
+                currentUserId,
+                currentSettings = {
+                    emailjsService: "",
+                    emailjsTemplate: "",
+                    emailjsKey: "",
+                },
+                allGiftsCache = [],
+                isAdminLoggedIn = false;
+
+            // UI Refs
+            const el = {
+                giftList: document.getElementById("gift-list"),
+                loading: document.getElementById("loading-message"),
+                empty: document.getElementById("empty-message"),
+                userInfo: document.getElementById("user-info"),
+                modal: document.getElementById("reservation-modal"),
+                stepRes: document.getElementById("step-reservation"),
+                stepPay: document.getElementById("step-payment"),
+                modalTitle: document.getElementById("gift-name-modal"),
+                modalPrice: document.getElementById("gift-price-modal"),
+                resForm: document.getElementById("reservation-form"),
+                guestInput: document.getElementById("guest-name"),
+                modalError: document.getElementById("modal-error"),
+                modalStatus: document.getElementById("modal-status"),
+                succGuest: document.getElementById("success-guest-name"),
+                succGift: document.getElementById("success-gift-name"),
+                adminLogin: document.getElementById("admin-login-modal"),
+                adminDash: document.getElementById("admin-dashboard"),
+                adminTable: document.getElementById("admin-gift-table-body"),
+                adminEmailJsForm: document.getElementById("admin-emailjs-form"),
+                adminGiftForm: document.getElementById("admin-gift-form"),
+                adminEditId: document.getElementById("admin-edit-id"),
+                adminName: document.getElementById("admin-gift-name"),
+                adminPrice: document.getElementById("admin-gift-price"),
+                adminDesc: document.getElementById("admin-gift-desc"),
+                adminCancel: document.getElementById("admin-cancel-edit"),
+                adminTitle: document.getElementById("form-title"),
+                // Inputs Settings
+                inService: document.getElementById("ejs-service"),
+                inTemplate: document.getElementById("ejs-template"),
+                inKey: document.getElementById("ejs-key"),
+            };
+            let currentGiftToReserve = null;
+
+            const INITIAL_GIFTS_DATA = [
+                {
+                    name: "Airfryer",
+                    price: "R$ 400,00",
+                    description:
+                        "Para fingir que tudo é fitness… menos o relacionamento que é doce.",
+                },
+                {
+                    name: "1 Pacote de Paciência Extra",
+                    price: "R$ 50,00",
+                    description:
+                        "Para usar nos dias em que Nicolas ou Taynara acordarem impossível.",
+                },
+                {
+                    name: "Smart TV 50”",
+                    price: "R$ 1.000,00",
+                    description:
+                        "Para maratonar séries e discutir quem dormiu no episódio.",
+                },
+                {
+                    name: "Kit ‘Hoje Não Vou Lavar Louça’",
+                    price: "R$ 150,00",
+                    description: "Uso limitado a 3 vezes por semana.",
+                },
+                {
+                    name: "Máquina de café expresso",
+                    price: "R$ 350,00",
+                    description: "Porque café forte mantém o casal forte.",
+                },
+                {
+                    name: "Adega climatizada para 8 garrafas",
+                    price: "R$ 800,00",
+                    description:
+                        "Para manter o vinho na temperatura certa e as tretas na temperatura baixa.",
+                },
+                {
+                    name: "Copo Mágico Repreenche Automático",
+                    price: "R$ 50,00",
+                    description: "Ideal para cerveja, vinho e esperança.",
+                },
+                {
+                    name: "Aspirador de pó vertical",
+                    price: "R$ 300,00",
+                    description:
+                        "Para manter a casa limpa… pelo menos quando a visita vier.",
+                },
+                {
+                    name: "Botão de Reset de Humor",
+                    price: "R$ 50,00",
+                    description:
+                        "Aperte sempre que achar necessário… ou perigoso.",
+                },
+                {
+                    name: "Ventilador potente",
+                    price: "R$ 200,00",
+                    description: "Para esfriar o clima — literalmente.",
+                },
+                {
+                    name: "Jogo de lençol",
+                    price: "R$ 120,00",
+                    description: "Para o sono dos justos… e dos cansados.",
+                },
+                {
+                    name: "Purificador de água elétrico",
+                    price: "R$ 500,00",
+                    description:
+                        "Para manter o casal hidratado e fugir da ressaca das comemorações.",
+                },
+                {
+                    name: "Rolo Anti-Fofoca de Família",
+                    price: "R$ 200,00",
+                    description: "Use conforme a intensidade da tia do pavê.",
+                },
+                {
+                    name: "Jogo de panelas",
+                    price: "R$ 600,00",
+                    description:
+                        "Para cozinhar com amor… e um pouco de desespero.",
+                },
+                {
+                    name: "Caixa de som bluetooth premium",
+                    price: "R$ 900,00",
+                    description:
+                        "Para tocar música alta e esquecer que o boleto chega no fim do mês.",
+                },
+                {
+                    name: "Spray Anti DR",
+                    price: "R$ 100,00",
+                    description:
+                        "Borrife 2 vezes ao dia e evite discussões desnecessárias.",
+                },
+                {
+                    name: "Edredom",
+                    price: "R$ 250,00",
+                    description:
+                        "Para dormir abraçados… até alguém ficar com calor.",
+                },
+                {
+                    name: "Conjunto de taças de cristal + decanter",
+                    price: "R$ 700,00",
+                    description:
+                        "Para beber com classe… mesmo quando o vinho é barato.",
+                },
+                {
+                    name: "Curativo Para DR Antigo",
+                    price: "R$ 50,00",
+                    description:
+                        "Para machucados emocionais que insistem em voltar.",
+                },
+                {
+                    name: "Kit de coquetelaria",
+                    price: "R$ 100,00",
+                    description: "Para drinks que resolvem qualquer tensão.",
+                },
+                {
+                    name: "Lavadora de roupas",
+                    price: "R$ 2.000,00",
+                    description: "Porque lavar roupa na mão é passado.",
+                },
+                {
+                    name: "Micro-ondas",
+                    price: "R$ 450,00",
+                    description: "Para esquentar comida… e evitar brigas.",
+                },
+                {
+                    name: "Kit utensílios de cozinha gourmet",
+                    price: "R$ 650,00",
+                    description:
+                        "Para parecer MasterChef mesmo quando o prato é ovo mexido.",
+                },
+                {
+                    name: "Caixa de ‘Sumiço Temporário do Estresse’",
+                    price: "R$ 100,00",
+                    description: "Dura pouco, mas ajuda TANTO!",
+                },
+                {
+                    name: "Jogo de taças",
+                    price: "R$ 80,00",
+                    description:
+                        "Para brindar vitórias e sobreviver aos perrengues.",
+                },
+                {
+                    name: "Depurador de ar / coifa pequena",
+                    price: "R$ 550,00",
+                    description:
+                        "Para tirar a fumaça da cozinha e evitar perguntas do tipo: QUEIMOU DE NOVO?",
+                },
+                {
+                    name: "Pote de Senso de Organização",
+                    price: "R$ 150,00",
+                    description: "Para quando ninguém sabe onde guardou nada.",
+                },
+                {
+                    name: "Batedeira planetária premium",
+                    price: "R$ 600,00",
+                    description:
+                        "Para bater massa… e bater papo enquanto assa.",
+                },
+                {
+                    name: "Controle Remoto do Bom Senso",
+                    price: "R$ 50,00",
+                    description: "Volume baixo em briga, mute em fofoca.",
+                },
+            ];
+
+            window.onload = async () => {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+                    createHearts();
+
+                    onAuthStateChanged(auth, async (user) => {
+                        if (user) {
+                            currentUserId = user.uid;
+                            el.userInfo.textContent = `ID: ${currentUserId.slice(0, 5)}...`;
+                            await seedInitialData();
+                            await initializeSettings();
+                            setupRealtimeListener();
+                        } else {
+                            initialAuthToken
+                                ? await signInWithCustomToken(
+                                      auth,
+                                      initialAuthToken,
+                                  )
+                                : await signInAnonymously(auth);
+                        }
+                    });
+                } catch (error) {
+                    console.error(error);
+                    el.loading.textContent = "Erro de conexão.";
+                }
+            };
+
+            async function initializeSettings() {
+                try {
+                    const snap = await getDoc(
+                        doc(
+                            db,
+                            `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                            SETTINGS_DOC_ID,
+                        ),
+                    );
+                    if (snap.exists()) {
+                        currentSettings = {
+                            ...currentSettings,
+                            ...snap.data(),
+                        };
+                        if (currentSettings.emailjsKey)
+                            emailjs.init(currentSettings.emailjsKey);
+                    } else {
+                        await setDoc(
+                            doc(
+                                db,
+                                `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                                SETTINGS_DOC_ID,
+                            ),
+                            currentSettings,
+                        );
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            async function seedInitialData() {
+                const path = `/artifacts/${appId}/public/data/${COLLECTION_NAME}`;
+                const snap = await getDocs(query(collection(db, path)));
+                if (
+                    snap.docs.filter((d) => d.id !== SETTINGS_DOC_ID).length ===
+                    0
+                ) {
+                    const batchSize = 10;
+                    for (
+                        let i = 0;
+                        i < INITIAL_GIFTS_DATA.length;
+                        i += batchSize
+                    ) {
+                        await Promise.all(
+                            INITIAL_GIFTS_DATA.slice(i, i + batchSize).map(
+                                async (item) => {
+                                    const id = item.name
+                                        .toLowerCase()
+                                        .normalize("NFD")
+                                        .replace(/[\u0300-\u036f]/g, "")
+                                        .replace(/[^a-z0-9\s]/g, "")
+                                        .trim()
+                                        .replace(/\s+/g, "-");
+                                    await setDoc(doc(db, path, id), {
+                                        ...item,
+                                        id,
+                                        reserved: false,
+                                        reservedBy: null,
+                                        reservedByName: null,
+                                        createdAt: new Date(),
+                                    });
+                                },
+                            ),
+                        );
+                    }
+                }
+            }
+
+            function setupRealtimeListener() {
+                onSnapshot(
+                    query(
+                        collection(
+                            db,
+                            `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                        ),
+                    ),
+                    (snap) => {
+                        el.loading.classList.add("hidden");
+                        allGiftsCache = [];
+                        snap.forEach((doc) => {
+                            if (doc.id === SETTINGS_DOC_ID) {
+                                currentSettings = {
+                                    ...currentSettings,
+                                    ...doc.data(),
+                                };
+                                if (currentSettings.emailjsKey)
+                                    emailjs.init(currentSettings.emailjsKey);
+                            } else allGiftsCache.push(doc.data());
+                        });
+                        renderGifts(
+                            [...allGiftsCache].sort((a, b) =>
+                                a.reserved === b.reserved
+                                    ? 0
+                                    : a.reserved
+                                      ? 1
+                                      : -1,
+                            ),
+                        );
+                        if (isAdminLoggedIn) renderAdminList(allGiftsCache);
+                        if (allGiftsCache.length === 0)
+                            el.empty.classList.remove("hidden");
+                        else el.empty.classList.add("hidden");
+                    },
+                );
+            }
+
+            function renderGifts(gifts) {
+                el.giftList.innerHTML = "";
+                gifts.forEach((gift) => {
+                    const isRes = gift.reserved,
+                        isMine = gift.reservedBy === currentUserId;
+                    const cardBg = isRes
+                        ? isMine
+                            ? "bg-orange-50 border-orange-200"
+                            : "bg-gray-100 border-gray-200 opacity-60 grayscale"
+                        : "bg-white border-autumn-gold/30 hover:border-autumn-orange hover:shadow-xl hover:-translate-y-1";
+                    const btnClass = isRes
+                        ? isMine
+                            ? "bg-red-500 hover:bg-red-600 text-white"
+                            : "bg-gray-300 text-gray-500 cursor-not-allowed"
+                        : "bg-autumn-gold hover:bg-yellow-600 text-white shadow-md";
+                    const btnText = isRes
+                        ? isMine
+                            ? "CANCELAR MINHA RESERVA"
+                            : `Reservado por ${gift.reservedByName?.split(" ")[0]}`
+                        : "PRESENTEAR";
+
+                    const html = `
+                    <div class="${cardBg} p-5 rounded-xl border transition-all duration-300 flex flex-col justify-between h-full relative group shadow-sm">
+                        ${!isRes ? '<div class="absolute -top-2 -right-2 text-2xl group-hover:animate-bounce">🎁</div>' : ""}
+                        <div>
+                            <h3 class="font-serif font-bold text-lg ${isRes ? "text-gray-500" : "text-autumn-text"}">${gift.name}</h3>
+                            <p class="text-autumn-orange font-bold text-lg mb-3">${gift.price}</p>
+                            <p class="text-sm italic text-gray-600 mb-4 border-l-2 border-autumn-gold pl-3">"${gift.description}"</p>
+                        </div>
+                        <button class="reserve-btn w-full py-2 px-4 rounded-lg font-bold text-xs uppercase transition-colors ${btnClass}" data-id="${gift.id}" ${isRes && !isMine ? "disabled" : ""}>${btnText}</button>
+                    </div>`;
+                    el.giftList.insertAdjacentHTML("beforeend", html);
+                });
+                document.querySelectorAll(".reserve-btn").forEach(
+                    (b) =>
+                        (b.onclick = (e) => {
+                            const g = allGiftsCache.find(
+                                (x) => x.id === e.target.dataset.id,
+                            );
+                            handleReserveClick(g, e.target.disabled);
+                        }),
+                );
+            }
+
+            function handleReserveClick(gift, disabled) {
+                if (disabled) return;
+                currentGiftToReserve = gift;
+                if (gift.reserved && gift.reservedBy === currentUserId) {
+                    if (confirm(`Cancelar reserva de "${gift.name}"?`))
+                        cancelReservation(gift.id);
+                } else if (!gift.reserved) {
+                    el.stepRes.classList.remove("hidden");
+                    el.stepPay.classList.add("hidden");
+                    el.modalTitle.textContent = gift.name;
+                    el.modalPrice.textContent = gift.price;
+                    el.guestInput.value = "";
+                    el.modalError.classList.add("hidden");
+                    el.modalStatus.classList.add("hidden");
+                    el.modal.classList.remove("hidden");
+                    setTimeout(() => {
+                        el.modal.classList.remove("opacity-0");
+                        el.modal
+                            .querySelector("div")
+                            .classList.remove("scale-95");
+                        el.modal
+                            .querySelector("div")
+                            .classList.add("scale-100");
+                    }, 10);
+                }
+            }
+
+            el.resForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const name = el.guestInput.value.trim();
+                if (!name) return;
+
+                const btn = document.getElementById("confirm-reservation");
+                btn.disabled = true;
+                btn.innerText = "Reservando...";
+                el.modalStatus.classList.remove("hidden");
+                el.modalStatus.textContent = "Salvando reserva...";
+
+                try {
+                    // 1. Save to Firebase
+                    await runTransaction(db, async (t) => {
+                        const docRef = doc(
+                            db,
+                            `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                            currentGiftToReserve.id,
+                        );
+                        const giftDoc = await t.get(docRef);
+                        if (!giftDoc.exists() || giftDoc.data().reserved)
+                            throw "Este item já foi reservado.";
+                        t.update(docRef, {
+                            reserved: true,
+                            reservedBy: currentUserId,
+                            reservedByName: name,
+                            reservedAt: new Date(),
+                        });
+                    });
+
+                    // 2. Try Automatic Email (EmailJS)
+                    if (
+                        currentSettings.emailjsService &&
+                        currentSettings.emailjsTemplate &&
+                        currentSettings.emailjsKey
+                    ) {
+                        el.modalStatus.textContent =
+                            "Enviando e-mail automático aos noivos...";
+                        try {
+                            await emailjs.send(
+                                currentSettings.emailjsService,
+                                currentSettings.emailjsTemplate,
+                                {
+                                    from_name: name,
+                                    gift_name: currentGiftToReserve.name,
+                                    gift_price: currentGiftToReserve.price,
+                                    gift_desc: currentGiftToReserve.description,
+                                    wedding_date:
+                                        "16 de Dezembro de 2025 às 19:00",
+                                    wedding_location:
+                                        "Salão de Festa do Condomínio Estilo Ponta Negra, Manaus",
+                                    bank_details:
+                                        "Bradesco (237) | Ag: 320 | Cc: 108390-2 | CPF: 857.805.532-20 | Nicolas Silva Duarte",
+                                },
+                            );
+                            console.log("E-mail enviado!");
+                        } catch (mailErr) {
+                            console.error(
+                                "Falha ao enviar e-mail automático:",
+                                mailErr,
+                            );
+                            // Non-blocking error
+                        }
+                    }
+
+                    showPaymentScreen(name, currentGiftToReserve);
+                } catch (err) {
+                    el.modalError.textContent = err.toString();
+                    el.modalError.classList.remove("hidden");
+                } finally {
+                    btn.disabled = false;
+                    btn.innerText = "Confirmar Reserva";
+                    el.modalStatus.classList.add("hidden");
+                }
+            };
+
+            function showPaymentScreen(name, gift) {
+                el.stepRes.classList.add("hidden");
+                el.stepPay.classList.remove("hidden");
+                el.succGuest.textContent = name.split(" ")[0];
+                el.succGift.textContent = gift.name;
+                document.getElementById("qrcode").innerHTML = "";
+                new QRCode(document.getElementById("qrcode"), {
+                    text: pixPayload,
+                    width: 150,
+                    height: 150,
+                });
+            }
+
+            async function cancelReservation(id) {
+                await updateDoc(
+                    doc(
+                        db,
+                        `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                        id,
+                    ),
+                    { reserved: false, reservedBy: null, reservedByName: null },
+                );
+            }
+
+            // Admin
+            document.getElementById("btn-open-admin-login").onclick = () =>
+                el.adminLogin.classList.remove("hidden");
+            document.getElementById("admin-login-cancel").onclick = () =>
+                el.adminLogin.classList.add("hidden");
+            document.getElementById("admin-login-form").onsubmit = (e) => {
+                e.preventDefault();
+                if (
+                    document.getElementById("admin-user").value ===
+                        ADMIN_CREDENTIALS.user &&
+                    document.getElementById("admin-pass").value ===
+                        ADMIN_CREDENTIALS.pass
+                ) {
+                    isAdminLoggedIn = true;
+                    el.adminLogin.classList.add("hidden");
+                    el.adminDash.classList.remove("hidden");
+                    renderAdminList(allGiftsCache);
+                    // Populate Settings
+                    el.inService.value = currentSettings.emailjsService || "";
+                    el.inTemplate.value = currentSettings.emailjsTemplate || "";
+                    el.inKey.value = currentSettings.emailjsKey || "";
+                } else alert("Credenciais inválidas.");
+            };
+            document.getElementById("admin-close-dashboard").onclick = () => {
+                el.adminDash.classList.add("hidden");
+                isAdminLoggedIn = false;
+            };
+
+            // Save Settings
+            el.adminEmailJsForm.onsubmit = async (e) => {
+                e.preventDefault();
+                try {
+                    const newData = {
+                        emailjsService: el.inService.value.trim(),
+                        emailjsTemplate: el.inTemplate.value.trim(),
+                        emailjsKey: el.inKey.value.trim(),
+                    };
+                    await updateDoc(
+                        doc(
+                            db,
+                            `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                            SETTINGS_DOC_ID,
+                        ),
+                        newData,
+                    );
+                    alert("Configurações salvas! A automação está ativa.");
+                } catch (err) {
+                    alert("Erro ao salvar: " + err);
+                }
+            };
+
+            el.adminGiftForm.onsubmit = async (e) => {
+                e.preventDefault();
+                const data = {
+                    name: el.adminName.value,
+                    price: el.adminPrice.value,
+                    description: el.adminDesc.value,
+                };
+                const id =
+                    el.adminEditId.value ||
+                    data.name
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[^a-z0-9]/g, "");
+                if (!el.adminEditId.value)
+                    Object.assign(data, {
+                        id,
+                        reserved: false,
+                        reservedBy: null,
+                        createdAt: new Date(),
+                    });
+                await (el.adminEditId.value ? updateDoc : setDoc)(
+                    doc(
+                        db,
+                        `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                        id,
+                    ),
+                    data,
+                );
+                el.adminGiftForm.reset();
+                el.adminEditId.value = "";
+                el.adminCancel.classList.add("hidden");
+                alert("Salvo!");
+            };
+            el.adminCancel.onclick = () => {
+                el.adminGiftForm.reset();
+                el.adminEditId.value = "";
+                el.adminCancel.classList.add("hidden");
+            };
+
+            function renderAdminList(gifts) {
+                el.adminTable.innerHTML = "";
+                gifts
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .forEach((g) => {
+                        const status = g.reserved
+                            ? `<span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Reservado: ${g.reservedByName}</span>`
+                            : `<span class="bg-gray-100 text-gray-500 px-2 py-1 rounded-full text-xs">Disponível</span>`;
+                        el.adminTable.innerHTML += `
+                    <tr class="border-b">
+                        <td class="p-3 font-semibold">${g.name}</td>
+                        <td class="p-3">${g.price}</td>
+                        <td class="p-3">${status}</td>
+                        <td class="p-3 text-right">
+                            <button onclick="window.editGift('${g.id}')" class="text-blue-500 mr-2 text-xs uppercase font-bold border border-blue-200 px-2 py-1 rounded hover:bg-blue-50">Editar</button>
+                            <button type="button" onclick="window.deleteGiftItem('${g.id}')" class="text-red-500 text-xs uppercase font-bold border border-red-200 px-2 py-1 rounded hover:bg-red-50">Excluir</button>
+                        </td>
+                    </tr>`;
+                    });
+            }
+
+            window.editGift = (id) => {
+                const g = allGiftsCache.find((x) => x.id === id);
+                el.adminName.value = g.name;
+                el.adminPrice.value = g.price;
+                el.adminDesc.value = g.description;
+                el.adminEditId.value = id;
+                el.adminCancel.classList.remove("hidden");
+                el.adminDash.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            window.deleteGiftItem = async (id) => {
+                if (
+                    confirm(
+                        "Tem certeza que deseja excluir este item permanentemente?",
+                    )
+                ) {
+                    try {
+                        await deleteDoc(
+                            doc(
+                                db,
+                                `/artifacts/${appId}/public/data/${COLLECTION_NAME}`,
+                                id,
+                            ),
+                        );
+                        alert("Item excluído com sucesso!");
+                    } catch (error) {
+                        console.error("Erro:", error);
+                        alert("Erro ao excluir: " + error.message);
+                    }
+                }
+            };
+
+            // Utils
+            window.copyToClipboard = (id) => {
+                const el = document.getElementById(id);
+                el.type = "text";
+                el.select();
+                document.execCommand("copy");
+                el.type = "hidden";
+                const btn = document.getElementById("copy-btn");
+                btn.textContent = "Copiado!";
+                setTimeout(() => (btn.textContent = "Copiar"), 2000);
+            };
+            window.copyBankData = () => {
+                navigator.clipboard
+                    .writeText(
+                        `Bradesco (237)\nAg: 320\nCc: 108390-2\nCPF: 857.805.532-20\nNicolas Duarte`,
+                    )
+                    .then(() => alert("Dados copiados!"));
+            };
+            document.getElementById("close-modal-btn").onclick =
+                document.getElementById("finish-btn").onclick = () => {
+                    el.modal.classList.add("opacity-0");
+                    setTimeout(() => el.modal.classList.add("hidden"), 300);
+                };
+            function createHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const h = document.createElement("div");
+                    h.className = "heart";
+                    h.innerHTML = "❤";
+                    h.style.left = Math.random() * 100 + "vw";
+                    h.style.animationDelay = Math.random() * 5 + "s";
+                    h.style.animationDuration = Math.random() * 5 + 5 + "s";
+                    h.style.fontSize = Math.random() * 20 + 10 + "px";
+                    document.getElementById("hearts-bg").appendChild(h);
+                }
+            }
+        </script>
+    </body>
+</html>
